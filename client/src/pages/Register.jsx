@@ -1,23 +1,26 @@
+import React from 'react'
 import axios from '../axiosConfig'
 import { useRef } from 'react'
-import {Link  ,useNavigate } from 'react-router-dom'
-import React from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import classes from "./register.module.css"
 
 function Register() {
   const navigate = useNavigate()
-  const userNameDom = useRef(null)
-  const fristNameDom = useRef(null)
-  const lastNameDom = useRef(null)
-  const emailDom = useRef(null)
-  const passwordDom = useRef(null)
+  const userNameDom = useRef()
+  const fristNameDom = useRef()
+  const lastNameDom = useRef()
+  const emailDom = useRef()
+  const passwordDom = useRef()
 
   async function handleSubmit(e) {
     e.preventDefault()
-    const usernameValue = userNameDom.current.value;
-    const fristnameValue = fristNameDom.current.value;
-    const lastnameValue = lastNameDom.current.value;
-    const emailValue = emailDom.current.value;
-    const passwordValue = passwordDom.current.value;
+
+    const usernameValue = userNameDom.current.value
+    const fristnameValue = fristNameDom.current.value
+    const lastnameValue = lastNameDom.current.value
+    const emailValue = emailDom.current.value
+    const passwordValue = passwordDom.current.value
+
     if (
       !usernameValue ||
       !fristnameValue ||
@@ -25,89 +28,92 @@ function Register() {
       !emailValue ||
       !passwordValue
     ) {
-      alert("Please fill all required information");
-      return;
+      alert("Please fill all required information")
+      return
     }
+
     try {
       await axios.post("/users/register", {
         username: usernameValue,
-        fristname: fristnameValue,   
+        fristname: fristnameValue,
         lastname: lastnameValue,
         email: emailValue,
         password: passwordValue,
-      });
+      })
 
-      alert("User registered successfully ");
       navigate("/login")
     } catch (error) {
-      console.log(error);
-      alert("Registration failed ");
+      alert("Registration failed")
     }
   }
-  return (
-    <section>
-      <h2>Register</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <span>User Name</span>
+  return (
+    <section className={classes.page}>
+     
+      <form className={classes.form} onSubmit={handleSubmit}>
+         <h2 className={classes.title}>Register</h2>
+
+        <div className={classes.field}>
+          <span className={classes.label}>User Name</span>
           <input
+            className={classes.input}
             ref={userNameDom}
             type="text"
-            name="username"
-            placeholder="username"
-            // required
-          />
-        </div>
-        <div>
-          <span>First Name</span>
-          <input
-            ref={ fristNameDom}
-            type="text"
-            name="fristname"
-            placeholder="frist Name"
-            // required
+            placeholder="Username"
           />
         </div>
 
-        <div>
-          <span>Last Name</span>
+        <div className={classes.field}>
+          <span className={classes.label}>First Name</span>
           <input
+            className={classes.input}
+            ref={fristNameDom}
+            type="text"
+            placeholder="First Name"
+          />
+        </div>
+
+        <div className={classes.field}>
+          <span className={classes.label}>Last Name</span>
+          <input
+            className={classes.input}
             ref={lastNameDom}
             type="text"
-            name="lastname"
             placeholder="Last Name"
-            // required
           />
         </div>
 
-        <div>
-          <span>Email</span>
+        <div className={classes.field}>
+          <span className={classes.label}>Email</span>
           <input
+            className={classes.input}
             ref={emailDom}
             type="email"
-            name="email"
             placeholder="Email"
-            // required
           />
         </div>
 
-        <div>
-          <span>Password</span>
+        <div className={classes.field}>
+          <span className={classes.label}>Password</span>
           <input
-            ref={passwordDom }
+            className={classes.input}
+            ref={passwordDom}
             type="password"
-            name="password"
             placeholder="Password"
-            // required
           />
         </div>
 
-        <button type="submit">Register</button>
+        <button className={classes.button} type="submit">
+          Register
+        </button>
+        <Link className={classes.link} to="/login">
+          Have account Login
+        </Link>
       </form>
-      <Link to = {"/login"}>Login</Link>
+
+      
     </section>
   )
 }
 
-export default Register
+export default Register;

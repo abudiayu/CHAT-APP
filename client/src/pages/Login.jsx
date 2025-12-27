@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import axios from '../axiosConfig'
-import { useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
+import classes from "./login.module.css";
 
 function Login() {
   const navigate = useNavigate()
@@ -10,59 +10,61 @@ function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+
     const emailValue = emailDom.current.value;
     const passwordValue = passwordDom.current.value;
-    if (
-      !emailValue ||
-      !passwordValue
-    ) {
+
+    if (!emailValue || !passwordValue) {
       alert("Please fill all required information");
       return;
     }
+
     try {
-     const {data} =  await axios.post("/users/login", {
+      const { data } = await axios.post("/users/login", {
         email: emailValue,
         password: passwordValue,
       });
-      // to save Token in Local storage
-      localStorage.setItem("token", data.token);
-      // console.log({data})
 
-      alert("User registered successfully ");
-      navigate("/")
+      localStorage.setItem("token", data.token);
+      navigate("/");
     } catch (error) {
-      console.log(error?.response?.data);
-      alert(error?.response?.data?.msg); // instade of alert wright in front end
+      alert(error?.response?.data?.msg);
     }
   }
+
   return (
-    <section>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <span>Email</span>
+    <section className={classes.page}>
+      <form className={classes.form} onSubmit={handleSubmit}>
+        
+        <div className={classes.field}>
+          <span className={classes.label}>Email</span>
           <input
+            className={classes.input}
             ref={emailDom}
             type="email"
-            name="email"
             placeholder="Email"
-            // required
           />
         </div>
 
-        <div>
-          <span>Password</span>
+        <div className={classes.field}>
+          <span className={classes.label}>Password</span>
           <input
-            ref={passwordDom }
+            className={classes.input}
+            ref={passwordDom}
             type="password"
-            name="password"
             placeholder="Password"
-            // required
           />
         </div>
 
-        <button type="submit">Login</button>
+        <button className={classes.button} type="submit">
+          Login
+        </button>
+        <Link className={classes.link} to="/register">
+          Create an Account and Register
+        </Link>        
       </form>
-      <Link to = {"/register"}>Register</Link>
+
+
     </section>
   )
 }
