@@ -10,6 +10,19 @@
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   padding: 1rem;
 }
+.error_msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b91c1c;              /* soft red */
+  background-color: #fee2e2;   /* light red background */
+  border: 1px solid #fca5a5;   /* red border */
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
 
 /* ===== CARD ===== */
 .form {
@@ -108,7 +121,12 @@
   color: #e0e7ff;
   text-decoration: underline;
 }
-
+.link span{
+    color: #d32f2f;                
+    text-decoration: underline;
+    font: bold;
+    font-size: 16px;
+  }
 /* ===== ANIMATION ===== */
 @keyframes fadeUp {
   from {

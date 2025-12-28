@@ -20,43 +20,45 @@ function Home() {
   }, [token]);
 
   return (
-    <div className="chat-layout">
-      {/* ===== LEFT SIDEBAR ===== */}
-      <aside className="chat-sidebar">
-        {/* HEADER */}
-        <div className="chat-header">
-          <div className="app-logo">
-            <img src="https://i.pinimg.com/736x/4d/eb/6a/4deb6a150b268f361add11a044ea2a4f.jpg" alt="" />
-          </div>
-          <div className="user-name">HI,👋: {user?.username}</div>
-        </div>
-
-        {/* SECTION TITLE */}
-        <div className="sidebar-title">
-          <span>Questions</span>
-          <button onClick={() => navigate("/ask")}>Ask Question</button>
-        </div>
-        {/* QUESTION THREADS */}
-        <div className="chat-thread-list">
-          {questions.map((q) => (
-            <div
-              key={q.questionid}
-              className="chat-thread"
-              onClick={() => navigate(`/question/${q.questionid}`)}
-            >
-              <strong className="thread-title">{q.title}</strong>
-              <small className="thread-user">by {q.username}</small>
+      <div className="chat-layout">
+      {/* ===== SIDEBAR ===== */}
+        <aside className="chat-sidebar">
+          <div className="chat-header">
+            <div className="app-logo">
+              <img src="../../public/favicon.png" alt="Logo" />
             </div>
-          ))}
-        </div>
-      </aside>
+            <div className="user-name">Hi, 👋 {user?.username}</div>
+          </div>
 
-      {/* ===== RIGHT MAIN AREA ===== */}
-      <main className="chat-main empty">
-        <h2>Welcome, {user?.username} 👋</h2>
-        <p>Select a question to start chatting</p>
-      </main>
-    </div>
+          <div className="sidebar-title">
+            <span>Questions</span>
+            <button 
+              onClick={() => 
+              navigate("/ask")}
+              
+              >Ask Question</button>
+          </div>
+
+          <div className="chat-thread-list"> // after this part u add real data on it  don forget....
+            {/* Example static questions */}
+            <div className="chat-thread">
+              <strong className="thread-title">What is React?</strong> 
+              <small className="thread-user">by Alice</small>
+            </div>
+            <div className="chat-thread">
+              <strong className="thread-title">How to use useState?</strong>
+              <small className="thread-user">by Bob</small>
+            </div>
+            <div className="chat-thread">
+              <strong className="thread-title">What is JSX?</strong>
+              <small className="thread-user">by Charlie</small>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+
   );
 }
 

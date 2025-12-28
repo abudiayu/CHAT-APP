@@ -1,8 +1,8 @@
-import React from 'react'
+import React, { useRef , useState} from 'react'
 import axios from '../axiosConfig'
-import { useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import classes from "./register.module.css"
+import { ClipLoader } from "react-spinners";
 
 function Register() {
   const navigate = useNavigate()
@@ -11,6 +11,8 @@ function Register() {
   const lastNameDom = useRef()
   const emailDom = useRef()
   const passwordDom = useRef()
+  const [showError, setShowError] = useState(false)
+  const [loading, setLoading] = useState(false); // loader state
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -28,10 +30,11 @@ function Register() {
       !emailValue ||
       !passwordValue
     ) {
-      alert("Please fill all required information")
+       setShowError(true)
       return
     }
-
+    setShowError(false)
+    setLoading(true); // start loader
     try {
       await axios.post("/users/register", {
         username: usernameValue,
@@ -43,14 +46,21 @@ function Register() {
 
       navigate("/login")
     } catch (error) {
-      alert("Registration failed")
+      // alert("Registration failed")
+      console.log(error.msg)
+    } finally {
+      setLoading(false); // stop loader
     }
   }
 
   return (
     <section className={classes.page}>
-     
       <form className={classes.form} onSubmit={handleSubmit}>
+        {showError && (
+            <div className={classes.error_msg}>
+              Please fulfill all needed information !!
+            </div>
+        )}
          <h2 className={classes.title}>Register</h2>
 
         <div className={classes.field}>
@@ -103,15 +113,13 @@ function Register() {
           />
         </div>
 
-        <button className={classes.button} type="submit">
-          Register
+        <button className={classes.button} type="submit" disabled={loading}>
+          {loading ? <ClipLoader size={20} color="#fff" /> : "Register"}
         </button>
         <Link className={classes.link} to="/login">
-          Have account Login
+          Have account <span>Login</span> ?
         </Link>
       </form>
-
-      
     </section>
   )
 }

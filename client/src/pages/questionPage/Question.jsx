@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "../../axiosConfig";
 import "./question.css";
+import { ClipLoader } from "react-spinners";
 
 function Question() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [tag, setTag] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false); // loader state
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
@@ -21,6 +23,7 @@ function Question() {
       return;
     }
 
+    setLoading(true); // start loader
     try {
       await axios.post(
         "/questions",
@@ -35,6 +38,8 @@ function Question() {
       navigate("/"); // go back to home after asking
     } catch (err) {
       setError(err.response?.data?.msg || "Something went wrong");
+    } finally {
+      setLoading(false); // stop loader
     }
   };
 
@@ -67,11 +72,14 @@ function Question() {
         />
 
         <div className="ask-actions">
-          <button type="submit">Post Question</button>
+          <button type="submit" disabled={loading}>
+            {loading ? <ClipLoader size={20} color="#fff" /> : "Post Question"}
+          </button>
           <button
             type="button"
             className="cancel"
             onClick={() => navigate("/")}
+            disabled={loading}
           >
             Cancel
           </button>
