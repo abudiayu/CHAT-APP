@@ -39,7 +39,7 @@ function App() {
     <AppState.Provider value = {{user, setUser}}>
        <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Home />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/ask" element={<Question />} />
         </Routes>
